@@ -1,0 +1,36 @@
+Modelo: HistGradientBoosting
+
+              precision    recall  f1-score   support
+
+        Bajo      0.997     0.979     0.988     30058
+    Moderado      0.424     0.725     0.535       745
+        Alto      0.520     0.569     0.543       527
+    Muy alto      0.939     0.919     0.929      1550
+
+    accuracy                          0.964     32880
+   macro avg      0.720     0.798     0.749     32880
+weighted avg      0.974     0.964     0.968     32880
+
+Matriz de confusión:
+[[29432   571    46     9]
+ [   65   540   126    14]
+ [   13   145   300    69]
+ [    3    17   105  1425]]
+
+Importancias:
+caudal_rio_m3s: 0.331
+rio_carrizal: 0.0911
+pronostico_lluvia_24h: 0.0811
+elevacion_m: 0.0603
+lluvia_24h: 0.0403
+inundaciones_hist: 0.0397
+humedad_suelo: 0.0386
+pronostico_lluvia_72h: 0.0187
+dist_rio_m: 0.0173
+lluvia_7d: 0.0164
+lluvia_72h: 0.0114
+capacidad_drenaje: 0.0082
+cerca_laguna: 0.008
+mes_cos: 0.0048
+tendencia_caudal_24h: 0.0031
+mes_sin: 0.0018

@@ -1,0 +1,20 @@
+{
+  "_nota": "Coordenadas y atributos aproximados con fines académicos. Deben validarse con Protección Civil de Tabasco, CONAGUA e INEGI antes de un uso operativo.",
+  "zonas": [
+    {"id": "gaviotas-norte", "nombre": "Gaviotas Norte", "lat": 17.9815, "lon": -92.9125, "radio_m": 700, "elevacion_m": 4.0, "dist_rio_m": 150, "capacidad_drenaje": 0.35, "inundaciones_hist": 5, "cerca_laguna": 0, "rio": "Grijalva"},
+    {"id": "gaviotas-sur", "nombre": "Gaviotas Sur", "lat": 17.9660, "lon": -92.9085, "radio_m": 800, "elevacion_m": 3.5, "dist_rio_m": 200, "capacidad_drenaje": 0.30, "inundaciones_hist": 5, "cerca_laguna": 1, "rio": "Grijalva"},
+    {"id": "la-manga", "nombre": "La Manga", "lat": 17.9715, "lon": -92.8955, "radio_m": 750, "elevacion_m": 3.8, "dist_rio_m": 900, "capacidad_drenaje": 0.30, "inundaciones_hist": 4, "cerca_laguna": 1, "rio": "Grijalva"},
+    {"id": "casa-blanca", "nombre": "Casa Blanca", "lat": 18.0005, "lon": -92.9010, "radio_m": 800, "elevacion_m": 4.2, "dist_rio_m": 600, "capacidad_drenaje": 0.35, "inundaciones_hist": 4, "cerca_laguna": 1, "rio": "Grijalva"},
+    {"id": "tamulte", "nombre": "Tamulté de las Barrancas", "lat": 17.9755, "lon": -92.9385, "radio_m": 700, "elevacion_m": 5.0, "dist_rio_m": 700, "capacidad_drenaje": 0.45, "inundaciones_hist": 3, "cerca_laguna": 0, "rio": "Grijalva"},
+    {"id": "centro", "nombre": "Centro Histórico", "lat": 17.9885, "lon": -92.9235, "radio_m": 650, "elevacion_m": 7.5, "dist_rio_m": 250, "capacidad_drenaje": 0.55, "inundaciones_hist": 2, "cerca_laguna": 0, "rio": "Grijalva"},
+    {"id": "pino-suarez", "nombre": "José María Pino Suárez", "lat": 17.9645, "lon": -92.9245, "radio_m": 700, "elevacion_m": 4.5, "dist_rio_m": 500, "capacidad_drenaje": 0.40, "inundaciones_hist": 3, "cerca_laguna": 1, "rio": "Grijalva"},
+    {"id": "atasta", "nombre": "Atasta de Serra", "lat": 17.9945, "lon": -92.9445, "radio_m": 700, "elevacion_m": 6.5, "dist_rio_m": 1400, "capacidad_drenaje": 0.50, "inundaciones_hist": 2, "cerca_laguna": 1, "rio": "Carrizal"},
+    {"id": "tabasco-2000", "nombre": "Tabasco 2000", "lat": 18.0085, "lon": -92.9555, "radio_m": 900, "elevacion_m": 9.0, "dist_rio_m": 1600, "capacidad_drenaje": 0.70, "inundaciones_hist": 1, "cerca_laguna": 0, "rio": "Carrizal"},
+    {"id": "carrizal", "nombre": "Fracc. Carrizal", "lat": 17.9985, "lon": -92.9705, "radio_m": 700, "elevacion_m": 5.5, "dist_rio_m": 200, "capacidad_drenaje": 0.45, "inundaciones_hist": 4, "cerca_laguna": 0, "rio": "Carrizal"},
+    {"id": "ciudad-industrial", "nombre": "Ciudad Industrial", "lat": 18.0110, "lon": -92.9110, "radio_m": 900, "elevacion_m": 6.0, "dist_rio_m": 1200, "capacidad_drenaje": 0.50, "inundaciones_hist": 2, "cerca_laguna": 0, "rio": "Grijalva"},
+    {"id": "espejo", "nombre": "Espejo I y II", "lat": 17.9825, "lon": -92.9530, "radio_m": 650, "elevacion_m": 6.0, "dist_rio_m": 1800, "capacidad_drenaje": 0.50, "inundaciones_hist": 2, "cerca_laguna": 1, "rio": "Carrizal"},
+    {"id": "ixtacomitan", "nombre": "Ixtacomitán", "lat": 17.9550, "lon": -92.9505, "radio_m": 900, "elevacion_m": 5.0, "dist_rio_m": 1100, "capacidad_drenaje": 0.35, "inundaciones_hist": 3, "cerca_laguna": 1, "rio": "Grijalva"},
+    {"id": "parrilla", "nombre": "Parrilla", "lat": 17.9150, "lon": -92.9210, "radio_m": 1100, "elevacion_m": 6.5, "dist_rio_m": 900, "capacidad_drenaje": 0.40, "inundaciones_hist": 2, "cerca_laguna": 0, "rio": "Grijalva"},
+    {"id": "buenavista", "nombre": "Buenavista", "lat": 18.0420, "lon": -92.9330, "radio_m": 1100, "elevacion_m": 3.0, "dist_rio_m": 400, "capacidad_drenaje": 0.25, "inundaciones_hist": 5, "cerca_laguna": 1, "rio": "Grijalva"}
+  ]
+}

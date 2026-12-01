@@ -1,0 +1,133 @@
+{
+  "algoritmo": "HistGradientBoosting",
+  "features": [
+    "lluvia_24h",
+    "lluvia_72h",
+    "lluvia_7d",
+    "pronostico_lluvia_24h",
+    "pronostico_lluvia_72h",
+    "humedad_suelo",
+    "caudal_rio_m3s",
+    "tendencia_caudal_24h",
+    "elevacion_m",
+    "dist_rio_m",
+    "capacidad_drenaje",
+    "inundaciones_hist",
+    "cerca_laguna",
+    "rio_carrizal",
+    "mes_sin",
+    "mes_cos"
+  ],
+  "niveles": [
+    "Bajo",
+    "Moderado",
+    "Alto",
+    "Muy alto"
+  ],
+  "entrenado": "2026-11-29T17:15:24+00:00",
+  "sklearn": "1.9.1",
+  "datos": "ml/data/historico_villahermosa.csv",
+  "corte_prueba": "2020-01-01",
+  "metricas": {
+    "HistGradientBoosting": {
+      "f1_macro": 0.749,
+      "recall_alto": 0.9143
+    },
+    "RandomForest": {
+      "f1_macro": 0.7334,
+      "recall_alto": 0.8926
+    }
+  },
+  "matriz_confusion": [
+    [
+      29432,
+      571,
+      46,
+      9
+    ],
+    [
+      65,
+      540,
+      126,
+      14
+    ],
+    [
+      13,
+      145,
+      300,
+      69
+    ],
+    [
+      3,
+      17,
+      105,
+      1425
+    ]
+  ],
+  "importancia_variables": [
+    [
+      "caudal_rio_m3s",
+      0.331
+    ],
+    [
+      "rio_carrizal",
+      0.0911
+    ],
+    [
+      "pronostico_lluvia_24h",
+      0.0811
+    ],
+    [
+      "elevacion_m",
+      0.0603
+    ],
+    [
+      "lluvia_24h",
+      0.0403
+    ],
+    [
+      "inundaciones_hist",
+      0.0397
+    ],
+    [
+      "humedad_suelo",
+      0.0386
+    ],
+    [
+      "pronostico_lluvia_72h",
+      0.0187
+    ],
+    [
+      "dist_rio_m",
+      0.0173
+    ],
+    [
+      "lluvia_7d",
+      0.0164
+    ],
+    [
+      "lluvia_72h",
+      0.0114
+    ],
+    [
+      "capacidad_drenaje",
+      0.0082
+    ],
+    [
+      "cerca_laguna",
+      0.008
+    ],
+    [
+      "mes_cos",
+      0.0048
+    ],
+    [
+      "tendencia_caudal_24h",
+      0.0031
+    ],
+    [
+      "mes_sin",
+      0.0018
+    ]
+  ]
+}

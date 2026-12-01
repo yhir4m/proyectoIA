@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "FREXUS Alerta Inundaciones",
+    "slug": "frexus",
+    "scheme": "frexus",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "mx.frexus.alerta"
+    },
+    "android": {
+      "package": "mx.frexus.alerta",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B2545",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      [
+        "expo-notifications",
+        {
+          "color": "#C62828"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "FREXUS usa tu ubicación para identificar tu zona y mostrarte su nivel de riesgo de inundación."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {}
+    }
+  }
+}

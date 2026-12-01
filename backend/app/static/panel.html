@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREXUS · Panel de operación</title>
+<style>
+  :root { --bg:#f5f7fa; --card:#fff; --tx:#0f1c2e; --mut:#5b6b80; --bd:#e2e8f0;
+          --n0:#2e9e5b; --n1:#e0b400; --n2:#e86a1c; --n3:#c62828; --pri:#0b5cad; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--tx); }
+  header { background:#0b2545; color:#fff; padding:16px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; } header small { opacity:.75; }
+  main { max-width:1100px; margin:0 auto; padding:20px; display:grid; gap:16px; grid-template-columns:2fr 1fr; }
+  @media (max-width:860px){ main{ grid-template-columns:1fr; } }
+  section { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:16px; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--bd); }
+  th { color:var(--mut); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  .chip { display:inline-block; padding:2px 9px; border-radius:99px; color:#fff; font-size:12px; font-weight:600; }
+  .n0{background:var(--n0)} .n1{background:var(--n1);color:#1d1600} .n2{background:var(--n2)} .n3{background:var(--n3)}
+  .sim { background:#fff3cd; color:#664d03; border:1px solid #ffe69c; padding:8px 12px; border-radius:8px; margin-bottom:12px; display:none; }
+  label { display:block; font-size:13px; color:var(--mut); margin:10px 0 4px; }
+  input,select { width:100%; padding:8px; border:1px solid var(--bd); border-radius:6px; font:inherit; }
+  button { margin-top:8px; width:100%; padding:9px; border:0; border-radius:6px; background:var(--pri); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  button.sec { background:#e2e8f0; color:var(--tx); }
+  .mut { color:var(--mut); font-size:13px; } .alerta { border-bottom:1px solid var(--bd); padding:8px 0; font-size:13px; }
+  #msg { font-size:13px; margin-top:8px; min-height:1em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FREXUS · Panel de operación</h1>
+  <small id="meta">Cargando…</small>
+</header>
+<main>
+  <section>
+    <div class="sim" id="sim"></div>
+    <h2>Riesgo por zona (próximas 24 h y pronóstico)</h2>
+    <table>
+      <thead><tr><th>Zona</th><th>Hoy</th><th>Índice</th><th>+1 día</th><th>+2 días</th></tr></thead>
+      <tbody id="zonas"></tbody>
+    </table>
+  </section>
+  <div style="display:grid;gap:16px;align-content:start">
+    <section>
+      <h2>Operación</h2>
+      <label for="tok">Token de administrador</label>
+      <input id="tok" type="password" placeholder="ADMIN_TOKEN">
+      <label for="esc">Simulacro (escenario)</label>
+      <select id="esc"><option value="">— Datos reales —</option></select>
+      <button onclick="simular()">Aplicar escenario</button>
+      <label for="q">Caudal oficial del Grijalva (m³/s, CONAGUA)</label>
+      <input id="q" type="number" min="1" placeholder="Vacío = usar GloFAS">
+      <button class="sec" onclick="caudal()">Guardar caudal</button>
+      <button class="sec" onclick="evaluar()">Reevaluar ahora</button>
+      <div id="msg" class="mut"></div>
+    </section>
+    <section>
+      <h2>Alertas recientes</h2>
+      <div id="alertas" class="mut">Sin alertas.</div>
+    </section>
+  </div>
+</main>
+<script>
+const NIV = ["Bajo","Moderado","Alto","Muy alto"];
+const chip = n => `<span class="chip n${n}">${NIV[n]}</span>`;
+const $ = id => document.getElementById(id);
+$("tok").value = sessionStorage.getItem("tok") || "";
+
+async function cargar() {
+  const [z, a, e] = await Promise.all([
+    fetch("/api/zonas").then(r => r.json()),
+    fetch("/api/alertas?limite=15").then(r => r.json()),
+    fetch("/api/admin/escenarios").then(r => r.json()),
+  ]);
+  $("meta").textContent = `Fuente: ${z.fuente} · Actualizado: ${new Date(z.evaluado).toLocaleString("es-MX")}`;
+  $("sim").style.display = z.simulacion ? "block" : "none";
+  $("sim").textContent = "Modo SIMULACRO activo: los niveles no corresponden a condiciones reales.";
+  const zs = [...z.zonas].sort((a, b) => b.indice - a.indice);
+  $("zonas").innerHTML = zs.map(r => `<tr><td>${r.nombre}<div class="mut">Río ${r.rio}</div></td>
+    <td>${chip(r.nivel)}</td><td>${r.indice.toFixed(0)}</td>
+    <td>${chip(r.pronostico[1]?.nivel ?? 0)}</td><td>${chip(r.pronostico[2]?.nivel ?? 0)}</td></tr>`).join("");
+  const sel = $("esc");
+  if (sel.options.length === 1) for (const [k, d] of Object.entries(e.escenarios)) sel.add(new Option(d, k));
+  sel.value = e.activo || "";
+  $("alertas").innerHTML = a.alertas.length ? a.alertas.map(x =>
+    `<div class="alerta">${chip(x.nivel)} <b>${x.titulo}</b><br>${new Date(x.creado).toLocaleString("es-MX")} · ${x.enviadas} notificaciones</div>`
+  ).join("") : "Sin alertas.";
+}
+
+async function post(url, body) {
+  sessionStorage.setItem("tok", $("tok").value);
+  $("msg").textContent = "Procesando…";
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Token": $("tok").value }, body: JSON.stringify(body || {}) });
+  const j = await r.json();
+  $("msg").textContent = r.ok ? `Listo. Alertas generadas: ${j.alertas_generadas.length}` : `Error: ${j.detail}`;
+  cargar();
+}
+const simular = () => post("/api/admin/simulacion", { escenario: $("esc").value || null });
+const caudal = () => post("/api/admin/caudal", { valor: Number($("q").value) || null });
+const evaluar = () => post("/api/tareas/evaluar");
+cargar(); setInterval(cargar, 60000);
+</script>
+</body>
+</html>

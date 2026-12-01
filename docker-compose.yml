@@ -1,0 +1,18 @@
+# Entorno local con Postgres, equivalente al de la nube
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: frexus
+      POSTGRES_PASSWORD: frexus
+      POSTGRES_DB: frexus
+    volumes: [pgdata:/var/lib/postgresql/data]
+  api:
+    build: ./backend
+    ports: ["8000:8080"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://frexus:frexus@db:5432/frexus
+      ADMIN_TOKEN: cambia-este-token
+    depends_on: [db]
+volumes:
+  pgdata:
